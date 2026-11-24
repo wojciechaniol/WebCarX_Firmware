@@ -26,6 +26,8 @@ static void onEvent(uint8_t num, WStype_t type, uint8_t* payload, size_t length)
       if (old >= 0 && old != (int)num) ws.disconnect((uint8_t)old);
       Logger::add("WS: client %u connected%s", (unsigned)num, old >= 0 ? " (replaced old one)" : "");
 
+      Control::onAnyMessage();
+
       char buf[48];
       sendTo(num, buf, Protocol::hello(buf, sizeof buf));
       break;

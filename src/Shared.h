@@ -36,7 +36,6 @@ struct VehicleState {
   bool estop = false; // latched E-STOP  -> telemetry "es"
   bool autoStopLock = false; // forward throttle blocked after auto-stop -> "as"
   bool failsafeLock = false; // blocked after failsafe until g == 0
-  bool failsafeActive = false; // no 'drv' for > FAILSAFE_MS
 };
 
 // Settings - profile
