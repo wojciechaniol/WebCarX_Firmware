@@ -60,6 +60,7 @@ constexpr uint32_t TEL_PERIOD_MS = 100;    // telemetry 10 Hz
 // Speed cap
 constexpr int HARD_CAP_PCT = 100; // fixed at compile time, never changed
 constexpr int DEFAULT_LIMIT_PCT = 30; // starting value of the driver's power limit
+constexpr int CONSTRAINT_LIMIT_PCT = 100;
 
 constexpr int DEFAULT_AUTOSTOP_CM = 30; // distance limit
 
