@@ -86,3 +86,38 @@ constexpr uint32_t DEFAULT_LED_RGB = 0x639922; // value in hex
 
 // Audio - DFPlayer
 constexpr int DEFAULT_VOLUME = 15; // 0..30
+
+// ===================== PERIPHERALS (lights, sensors, buzzer, audio, underglow, NVS) =====================
+// Values marked [SZACUNEK] in WebCar_kontekst.md, section 12 - tune on the real car.
+
+// Blinkers: on/off time of one blink phase
+constexpr uint32_t BLINK_HALF_PERIOD_MS = 400;
+
+// Distance sensors (VL53L0X in continuous mode - never blocks the main loop)
+constexpr uint32_t SENSOR_PERIOD_MS = 50;    // one measurement every 50 ms per sensor
+constexpr int SENSOR_MAX_CM = 200;           // farther than this = "nothing in range" (-1)
+constexpr uint32_t I2C_CLOCK_HZ = 400000;
+constexpr uint16_t I2C_TIMEOUT_MS = 10;      // a stuck bus must not freeze the main loop
+
+// Reverse beeping: beep period goes from SLOW (at BEEP_START_CM) to FAST (near BEEP_CONTINUOUS_CM)
+constexpr uint32_t BEEP_SLOW_PERIOD_MS = 600;
+constexpr uint32_t BEEP_FAST_PERIOD_MS = 150;
+
+// Underglow
+constexpr uint32_t UNDERGLOW_REFRESH_MS = 1000;  // re-send colours even without changes (glitch recovery)
+
+// Audio - SD card layout (kontekst section 2): /01/ horns, /02/ radio, /ADVERT/ copies of horns
+constexpr uint8_t HORN_FOLDER = 1;
+constexpr uint8_t RADIO_FOLDER = 2;
+constexpr int HORN_TRACKS = 6;
+constexpr int RADIO_TRACKS = 5;
+constexpr uint32_t AUDIO_POLL_MS = 1000;  // ask the DFPlayer "are you playing?" this often
+
+// Storage (NVS)
+constexpr uint32_t NVS_SAVE_DELAY_MS = 2000;  // save once settings stop changing for this long
+
+// PERIPH task (audio, underglow, storage)
+constexpr uint32_t PERIPH_TASK_STACK = 8192;
+constexpr UBaseType_t PERIPH_TASK_PRIO = 1;   // low - same as Arduino loop()
+constexpr BaseType_t PERIPH_TASK_CORE = 0;    // loop() runs on core 1
+constexpr uint32_t PERIPH_TASK_PERIOD_MS = 10;

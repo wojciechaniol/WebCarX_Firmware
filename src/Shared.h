@@ -75,4 +75,8 @@ namespace Shared {
   extern volatile uint8_t radioTrack; // periph writes, main reads (telemetry "r"); 0 = silence
   extern volatile bool appAlive; // main writes (any message < APP_ALIVE_MS ago)
   extern volatile bool underglowOn; // main writes (act led)
+
+  // +1 on every setSettings(). PERIPH watches it: Storage saves to NVS after
+  // NVS_SAVE_DELAY_MS without changes, Underglow and Audio apply new colour/volume.
+  uint32_t settingsVersion();
 }
