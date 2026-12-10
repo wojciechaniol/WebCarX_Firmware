@@ -1,6 +1,6 @@
 #include "Logger.h"
 
-char     Logger::_buf[LOG_LINES][LOG_WIDTH];
+char Logger::_buf[LOG_LINES][LOG_WIDTH];
 uint32_t Logger::_next = 0;
 
 void Logger::begin() {
@@ -15,13 +15,12 @@ void Logger::add(const char* fmt, ...) {
   vsnprintf(line, sizeof(line), fmt, args);
   va_end(args);
 
-  // Znaki, ktore psulyby JSON, zamieniamy od razu przy zapisie.
   for (char* p = line; *p; p++) {
     if (*p == '"' || *p == '\\') *p = '\'';
     else if ((uint8_t)*p < 32)   *p = ' ';
   }
 
-  char stamp[LOG_WIDTH + 16];   // znacznik czasu + tresc, obcinane przy zapisie
+  char stamp[LOG_WIDTH + 16];
   uint32_t s = millis() / 1000;
   snprintf(stamp, sizeof(stamp), "[%02u:%02u] %s",
            (unsigned)(s / 60), (unsigned)(s % 60), line);

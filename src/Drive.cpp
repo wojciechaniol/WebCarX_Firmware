@@ -55,8 +55,7 @@ void Drive::writePower(int pct) {
                               : (ESC_NEUTRAL_US - ESC_MIN_US);
   int us = ESC_NEUTRAL_US + (pct * span) / 100;
   us = constrain(us, ESC_MIN_US, ESC_MAX_US);
-
-  _appliedPower = pct;
+  
   if (us != _escUs) {
     _escUs = us;
     _esc.writeMicroseconds(us);

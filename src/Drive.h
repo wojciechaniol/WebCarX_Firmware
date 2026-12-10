@@ -8,8 +8,6 @@ public:
   void begin();
   void update();
 
-  bool ready() const { return _ready; }
-
   void setPower(int pct);
   void setSteer(int pct);
   void stop();

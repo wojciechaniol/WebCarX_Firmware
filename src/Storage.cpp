@@ -19,7 +19,7 @@ uint32_t changedAtMs = 0;     // when we noticed it
 
 // Values from flash could be from an older firmware - keep them in range
 void clampSettings(Settings& s) {
-  s.limitPct = constrain(s.limitPct, 0, 100);
+  s.limitPct = constrain(s.limitPct, 0, 100); // add const in config so that no hard coded values of 0 and 100
   s.autoStopCm = constrain(s.autoStopCm, 0, 100);
   s.brightnessPct = constrain(s.brightnessPct, 0, 100);
   s.volume = constrain(s.volume, 0, 30);
