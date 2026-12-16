@@ -42,7 +42,7 @@ void update() {
     applied_g = constrain(applied_g, -HARD_CAP_PCT, HARD_CAP_PCT);
     int applied_s = constrain(s, -100, 100);
 
-    if (!drv->read()) applied_g = 0;
+    if (!drv->ready()) applied_g = 0;
 
     drv->setPower(applied_g);
     drv->setSteer(applied_s);

@@ -25,6 +25,7 @@ constexpr uint8_t IP_CAR[4] = {172, 20, 10, 13};
 constexpr uint8_t IP_GATEWAY[4] = {172, 20, 10, 1};
 constexpr uint8_t IP_MASK[4] = {255, 255, 255, 240};
 constexpr uint16_t WS_PORT = 80;      // path "/ws"
+constexpr uint16_t WS_MAX_FRAME_BYTES = 1024;
 constexpr char FW_VERSION[] = "1.0";
 
 // ESC (jumper = Fwd/Rev)
@@ -57,6 +58,7 @@ constexpr int BLINK_OFF_PCT = 20;   // and off below 20 (in between: keep curren
 constexpr uint32_t FAILSAFE_MS = 300;    // no 'drv' frame -> stop + wheels straight
 constexpr uint32_t APP_ALIVE_MS = 2000;   // no message at all -> underglow off
 constexpr uint32_t TEL_PERIOD_MS = 100;    // telemetry 10 Hz
+constexpr uint32_t WIFI_RETRY_MS = 5000;
 // Speed cap
 constexpr int HARD_CAP_PCT = 100; // fixed at compile time, never changed
 constexpr int DEFAULT_LIMIT_PCT = 30; // starting value of the driver's power limit
