@@ -55,8 +55,8 @@ constexpr int BLINK_ON_PCT = 30;   // blinker turns on at |s| >= 30
 constexpr int BLINK_OFF_PCT = 20;   // and off below 20 (in between: keep current state)
 
 // Safety timers
-constexpr uint32_t FAILSAFE_MS = 300;    // no 'drv' frame -> stop + wheels straight
-constexpr uint32_t APP_ALIVE_MS = 2000;   // no message at all -> underglow off
+constexpr uint32_t FAILSAFE_MS = 1000;    // no 'drv' frame -> stop + wheels straight
+constexpr uint32_t APP_ALIVE_MS = 1000;   // no message at all -> underglow off
 constexpr uint32_t TEL_PERIOD_MS = 100;    // telemetry 10 Hz
 constexpr uint32_t WIFI_RETRY_MS = 5000;
 // Speed cap
